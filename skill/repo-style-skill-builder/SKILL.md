@@ -1,27 +1,27 @@
 ---
 name: repo-style-skill-builder
-description: "Analyze a repository end-to-end and generate a reusable style skill from the maintainer's project-management patterns. Use when the goal is not only to study issues, commits, code, tests, and docs, but to extract a generic, project-independent governance style and package it as a new skill. 用于从一个仓库出发，先做全量 issue、commit、代码、测试、文档分析，再提炼作者的项目治理风格，并最终生成一个与原项目内容脱钩的风格 skill。"
+description: "用于从一个仓库出发，先做全量 issue、commit、代码、测试、文档分析，再提炼 maintainer 的项目治理风格，并最终生成一个与原项目内容脱钩、可复用的风格 skill。适用于用户不只想看仓库分析报告，而是想把项目治理方式沉淀成一个新的 skill。"
 ---
 
-# Repo Style Skill Builder
+# Repo 风格 Skill 生成器
 
 把目标仓库的全量研究做成一份可复用的风格 skill。最终输出不是单纯分析报告，而是：
 
 1. 全量证据研究档案
 2. 一个新的风格 skill
 
-## Quick Start
+## 快速触发
 
 适合直接用这类请求触发：
 
-- “研究这个 repo 的 issues 和 commits，总结作者怎么管理项目，并生成一个 style skill。”
+- “研究这个 repo 的 issues 和 commits，总结作者怎么管理项目，并生成一个风格 skill。”
 - “不要只做报告，要把这个仓库作者的开发管理风格做成 skill。”
 - “先抓全量 issue 和 commit，再从代码里找证据，最后生成一份去项目具体化的风格 skill。”
 - “这是 GitHub 链接：`https://github.com/<owner>/<repo>`。你自己先把数据抓下来，再分析并生成 style skill。”
 
 读取 `references/example-prompts.md` 看更完整的触发示例。
 
-## Workflow
+## 工作流
 
 ### 1. 输入契约与研究工作区
 
@@ -50,7 +50,7 @@ description: "Analyze a repository end-to-end and generate a reusable style skil
 
 1. 解析 owner/repo
 2. 克隆仓库到 `repo/<cloned-repo>/`
-3. 抓取 full issues，至少保留：
+3. 抓取全量 issues，至少保留：
    - number
    - title
    - body
@@ -58,7 +58,7 @@ description: "Analyze a repository end-to-end and generate a reusable style skil
    - state
    - created_at
    - closed_at
-4. 导出 full commits，至少保留：
+4. 导出全量 commits，至少保留：
    - sha
    - message
    - author
@@ -117,7 +117,7 @@ description: "Analyze a repository end-to-end and generate a reusable style skil
 - 稳定动作
 - 稳定偏好
 - 稳定节奏
-- 稳定 guardrails
+- 稳定约束
 
 例如：
 
@@ -155,7 +155,7 @@ description: "Analyze a repository end-to-end and generate a reusable style skil
 
 ### 8. 生成目标风格 skill
 
-最终 style skill 应该包含：
+最终风格 skill 应该包含：
 
 - 风格主轴
 - 典型推进节奏
@@ -166,7 +166,7 @@ description: "Analyze a repository end-to-end and generate a reusable style skil
 
 目标 skill 的主体保持通用语言，源仓库专名只放在 references。
 
-生成出来的 style skill 不能只说明“这是什么风格”，还要说明“用户应该怎么喂任务”。至少给一段可复用的推荐输入模板，让调用者知道最小输入应该包含：
+生成出来的风格 skill 不能只说明“这是什么风格”，还要说明“用户应该怎么喂任务”。至少给一段可复用的推荐输入模板，让调用者知道最小输入应该包含：
 
 - 工作项
 - 当前项目上下文
@@ -183,7 +183,7 @@ description: "Analyze a repository end-to-end and generate a reusable style skil
 3. 文档/测试治理、产品语言治理、maintainability 是否应该成为独立主轴
 4. 如果 `maintainability` 最终不升格为独立主轴，必须在 references 里写明不升格理由，避免读者无法判断这是有意取舍还是生成遗漏
 
-目标 style skill 的最小文件集也要一次性生成完整：
+目标风格 skill 的最小文件集也要一次性生成完整：
 
 ```text
 <generated-style-skill>/
@@ -202,7 +202,7 @@ description: "Analyze a repository end-to-end and generate a reusable style skil
 - `evidence-index.md` 给高层风格索引
 - `evidence-matrix.md` 保留可回溯的 issue -> commit -> code/doc/test 链
 - `evidence-index.md` 如果覆盖范围比 `evidence-matrix.md` 更广，必须明确区分 `matrix-backed anchors` 和 `supporting anchors`，不要暗示每个索引项都有完整证据链
-- 如果这套风格存在明显的重治理门槛，额外补一个 `When Not To Use` 或 `Lightweight Mode` 小节，避免误用
+- 如果这套风格存在明显的重治理门槛，额外补一个“不适用场景”或“轻量模式”小节，避免误用
 
 ### 9. 产出最终包
 
@@ -213,12 +213,12 @@ description: "Analyze a repository end-to-end and generate a reusable style skil
 3. 证据矩阵
 4. maintainer 管理画像
 5. 风格抽象说明
-6. 新生成的 style skill
+6. 新生成的风格 skill
 7. 闭环验证记录
 
 ### 10. 做闭环验证
 
-当 style skill 生成出来后，不要默认它已经足够好。至少再做一轮闭环检查：
+当风格 skill 生成出来后，不要默认它已经足够好。至少再做一轮闭环检查：
 
 1. 用当前 builder 的规则重新审视生成结果
 2. 记录缺口、漂移和遗漏项
@@ -233,7 +233,7 @@ description: "Analyze a repository end-to-end and generate a reusable style skil
 - Builder Delta
 - Regeneration Comparison
 
-这一步的重点不是手工润色某一个 style skill，而是提升 builder 的生成能力。
+这一步的重点不是手工润色某一个风格 skill，而是提升 builder 的生成能力。
 
 ## 结果检查
 
@@ -245,7 +245,7 @@ description: "Analyze a repository end-to-end and generate a reusable style skil
 - 证据矩阵
 - maintainer 画像
 
-2. style skill
+2. 风格 skill
 - 主体是通用风格
 - references 里保留源仓库证据
 - references 里包含 evidence index 和 evidence matrix

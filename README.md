@@ -1,13 +1,23 @@
 # repo-style-skill-builder
 
-`repo-style-skill-builder` 是一个 Codex skill，用来把一个 GitHub 仓库研究成一个可复用的 style skill。
+`repo-style-skill-builder` 是一个 Codex skill，用来把一个 GitHub 仓库研究成一个可复用的风格 skill。
 
 它的目标不是只生成一份分析报告，而是完成一整套闭环：
 
 1. 抓取仓库的完整证据集
 2. 联合分析 issues、commits、代码、测试和文档
 3. 提炼 maintainer 可迁移的项目治理风格
-4. 基于这些证据生成新的 style skill
+4. 基于这些证据生成新的风格 skill
+
+## 这组发布物的关系
+
+这份 skill 是一组配套发布物中的“生成器”：
+
+- 生成器：[`repo-style-skill-builder`](https://github.com/RichardCao/repo-style-skill-builder)
+- 示例生成结果：[`kxn-project-governance-style`](https://github.com/RichardCao/kxn-project-governance-style)
+- 示例证据来源仓库：[`kxn/codex-remote-feishu`](https://github.com/kxn/codex-remote-feishu)
+
+也就是说，这个仓库负责“如何从一个 repo 提炼并生成风格 skill”；`kxn-project-governance-style` 则是它针对 `kxn/codex-remote-feishu` 生成出来的示例结果。
 
 ## 这个 skill 接受什么输入
 
@@ -25,7 +35,7 @@ https://github.com/<owner>/<repo>
 - 提取相关代码、测试和文档
 - 物化本地工作区 artifacts
 - 建立证据矩阵与风格抽象
-- 生成一个新的可复用 style skill
+- 生成一个新的可复用风格 skill
 
 ## 仓库结构
 
@@ -63,14 +73,14 @@ cp -R skill/repo-style-skill-builder "$HOME/.codex/skills/"
 安装完成后，可以直接这样调用：
 
 ```text
-Use $repo-style-skill-builder to analyze this repository end-to-end and generate a reusable style skill from the maintainer's management patterns.
+用 $repo-style-skill-builder 对这个仓库做端到端分析，提炼 maintainer 的项目治理风格，并生成一个可复用的风格 skill。
 ```
 
 也可以直接给一个仓库链接：
 
 ```text
 这是 GitHub 链接：https://github.com/<owner>/<repo>
-你自己先抓全量 issues、commits 和代码，再分析作者怎么管理项目，最后生成一个 style skill。
+你自己先抓全量 issues、commits 和代码，再分析作者怎么管理项目，最后生成一个风格 skill。
 ```
 
 ## License

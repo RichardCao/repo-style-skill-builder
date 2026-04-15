@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repo Style Skill Builder"
+  short_description: "Build a style skill from a repo"
+  default_prompt: "Use $repo-style-skill-builder to analyze this repository end-to-end and generate a reusable style skill from the maintainer's management patterns. If the user provides only a GitHub repo URL, fetch the full issues, commits, code, and docs first, materialize the local workspace artifacts, then generate the style skill."

@@ -1,6 +1,6 @@
-# Style Skill Template
+# 风格 Skill 模板
 
-目标 style skill 推荐结构：
+目标风格 skill 推荐结构：
 
 ```text
 <style-skill-name>/
@@ -14,17 +14,31 @@
     evidence-matrix.md
 ```
 
-最小文件集不能只停在 `SKILL.md`。references 至少要同时给高层风格索引和可回溯的 evidence matrix。
+最小文件集不能只停在 `SKILL.md`。`references/` 至少要同时给高层风格索引和可回溯的 evidence matrix。
 
 ```markdown
 ---
 name: <style-skill-name>
-description: <what style it captures and when to use it>
+description: <这套风格抓住了什么，以及适合何时使用>
 ---
 
-# <Style Name>
+# <风格名>
 
 一句话说明这套风格的核心。
+
+## 快速触发
+
+- ...
+- ...
+
+## 最小输入契约
+
+- 工作项或需求
+- 当前项目 / 代码上下文
+- 范围
+- 非目标
+- 已知风险、约束或历史包袱
+- 期望先输出什么
 
 ## 风格主轴
 
@@ -40,7 +54,7 @@ description: <what style it captures and when to use it>
 
 ## 推荐输入模板
 
-给一段以后可反复复制使用的 prompt，明确这个 style skill 的最小输入。
+给一段以后可反复复制使用的 prompt，明确这个风格 skill 的最小输入。
 
 推荐包含：
 
@@ -86,26 +100,28 @@ description: <what style it captures and when to use it>
 - 如何保持通用
 - 哪些专名不能带入
 
-## When Not To Use Or Lightweight Mode
+## 不适用场景与轻量模式
 
 - 什么时候不该上完整重治理流程
 - 什么情况下可以只保留轻量边界说明
 
-## Guardrails
+## 约束
 
 - 这套风格常见误用
 
-## References
+## 参考材料
 
-- style pillars
-- operating rhythm
-- adaptation rules
-- case evidence
+- 风格主轴说明
+- 推进节奏
+- 转译规则
+- 证据索引与证据矩阵
 ```
 
 ## 必须满足
 
 - 主体语言通用
+- 如果目标使用场景主要是中文，默认优先用中文标题和中文正文；不要保留没有必要的英文句式
+- 但像 `issue`、`commit`、`source of truth`、`shared model`、`maintainability`、`fallback` 这类稳定技术词，可以保留
 - 不把原项目专名写进主轴
 - 生成 skill 必须写清它的最小输入契约，不能只写风格主张
 - 生成 skill 应给一段可复用的推荐输入模板，而不是只给零散触发句

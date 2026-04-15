@@ -174,6 +174,8 @@ description: "用于从一个仓库出发，先做全量 issue、commit、代码
 - 已知风险或约束
 - 期望产出
 
+如果目标生成物主要面向中文使用场景，默认优先使用中文标题和中文正文。不要为了“看起来专业”而保留大量不必要的英文表达；但像 `issue`、`commit`、`source of truth`、`shared model`、`maintainability`、`fallback` 这类在技术语义上更稳定的词，可以按需要保留。
+
 用 `references/style-skill-template.md` 来生成目标 skill。
 
 生成时要主动检查：

@@ -41,6 +41,7 @@
 - skill 核心主轴
 - style skill 的最小输入契约
 - style skill 的推荐输入模板
+- style skill 的标题与正文是否已按目标语言统一
 
 ## 8. Validation Findings
 

@@ -83,6 +83,31 @@ cp -R skill/repo-style-skill-builder "$HOME/.codex/skills/"
 你自己先抓全量 issues、commits 和代码，再分析作者怎么管理项目，最后生成一个风格 skill。
 ```
 
+## Builder-First 修改准则
+
+如果你发现生成出来的 style skill 有问题，优先按下面的规则处理：
+
+- 如果问题出在 skill 本体内容：
+  - 例如 `SKILL.md` 主体结构
+  - 风格主轴
+  - 最小输入契约
+  - 推荐输入模板
+  - `references/` 结构
+  - `agents/openai.yaml`
+  - 这类问题应先修改 `repo-style-skill-builder`
+  - 然后重新生成目标 skill 验证
+- 如果问题出在发布包装层：
+  - 例如 repo 根目录 `README.md`
+  - `.gitignore`
+  - `LICENSE`
+  - GitHub description
+  - 这类问题可以直接改目标 repo，不必回到 builder
+
+一句话原则：
+
+- 会影响未来所有同类生成结果的问题，先改 builder
+- 只影响当前这个发布仓库外壳的问题，直接改发布 repo
+
 ## License
 
 MIT，见 [LICENSE](LICENSE)。
